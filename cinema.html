@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Parallel shared cinema room">
+
+    <title>Parallel — Cinema</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/cinema.css">
+</head>
+
+
+<body class="cinema-body">
+
+    <main class="cinema-room">
+
+
+        <!-- =========================================
+             HEADER
+        ========================================== -->
+
+        <header class="cinema-header">
+
+            <a href="home.html" class="parallel-logo">
+
+                <span class="logo-mark">P</span>
+
+                <span class="logo-name">
+                    Parallel
+                </span>
+
+            </a>
+
+
+            <div class="cinema-title">
+
+                <span class="section-label">
+                    SHARED CINEMA
+                </span>
+
+                <h1>
+                    Movie night
+                </h1>
+
+            </div>
+
+
+            <div class="cinema-header-actions">
+
+                <span class="watch-status">
+
+                    <span class="watch-dot"></span>
+
+                    Together
+
+                </span>
+
+
+                <button
+                    type="button"
+                    class="profile-button"
+                    id="profileButton"
+                    title="Profile"
+                >
+                    P
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================================
+             MAIN CINEMA LAYOUT
+        ========================================== -->
+
+        <section class="cinema-layout">
+
+
+            <!-- =====================================
+                 LEFT: CINEMA CONTENT
+            ====================================== -->
+
+            <section class="cinema-main">
+
+
+                <!-- =================================
+                     NOW WATCHING
+                ================================== -->
+
+                <div class="now-watching">
+
+                    <div>
+
+                        <span class="section-label">
+                            NOW WATCHING
+                        </span>
+
+                        <h2 id="movieTitle">
+                            Pick something to watch
+                        </h2>
+
+                    </div>
+
+
+                    <span
+                        class="sync-status"
+                        id="syncStatus"
+                    >
+
+                        <span class="sync-dot"></span>
+
+                        Ready to sync
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- =================================
+                     CINEMA SCREEN
+                ================================== -->
+
+                <section
+                    class="cinema-screen"
+                    id="cinemaScreen"
+                >
+
+
+                    <!-- VIDEO -->
+
+                    <video
+                        id="moviePlayer"
+                        playsinline
+                        preload="metadata"
+                    ></video>
+
+
+
+                    <!-- EMPTY STATE -->
+
+                    <div
+                        class="cinema-empty"
+                        id="cinemaEmpty"
+                    >
+
+                        <div class="empty-icon">
+                            🎬
+                        </div>
+
+                        <h3>
+                            The screen is waiting.
+                        </h3>
+
+                        <p>
+                            Choose a video and start
+                            your movie night together.
+                        </p>
+
+
+                        <button
+                            type="button"
+                            class="choose-movie-button"
+                            id="chooseMovieButton"
+                        >
+
+                            <span>＋</span>
+
+                            Choose video
+
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- BIG PLAY BUTTON -->
+
+                    <button
+                        type="button"
+                        class="screen-play-button"
+                        id="screenPlayButton"
+                        aria-label="Play or pause movie"
+                    >
+
+                        ▶
+
+                    </button>
+
+
+
+                    <!-- CINEMA CONTROLS -->
+
+                    <div
+                        class="cinema-controls"
+                        id="cinemaControls"
+                    >
+
+
+                        <button
+                            type="button"
+                            class="movie-control play-control"
+                            id="moviePlayButton"
+                            title="Play"
+                        >
+
+                            ▶
+
+                        </button>
+
+
+                        <div class="progress-area">
+
+                            <input
+                                type="range"
+                                id="movieProgress"
+                                min="0"
+                                max="100"
+                                value="0"
+                            >
+
+                        </div>
+
+
+                        <span
+                            class="movie-time"
+                            id="movieTime"
+                        >
+                            00:00 / 00:00
+                        </span>
+
+
+                        <button
+                            type="button"
+                            class="movie-control"
+                            id="muteMovieButton"
+                            title="Mute"
+                        >
+
+                            🔊
+
+                        </button>
+
+
+                        <input
+                            type="range"
+                            class="volume-slider"
+                            id="movieVolume"
+                            min="0"
+                            max="1"
+                            step="0.05"
+                            value="1"
+                            aria-label="Movie volume"
+                        >
+
+
+                        <button
+                            type="button"
+                            class="movie-control"
+                            id="cinemaFullscreenButton"
+                            title="Fullscreen"
+                        >
+
+                            ⛶
+
+                        </button>
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- HIDDEN FILE INPUT -->
+
+                <input
+                    type="file"
+                    id="movieFileInput"
+                    accept="video/*"
+                    hidden
+                >
+
+
+
+                <!-- =================================
+                     CINEMA CAMERA AREA
+                ================================== -->
+
+                <section class="cinema-cameras">
+
+
+                    <!-- YOUR CAMERA -->
+
+                    <article class="cinema-camera-card">
+
+                        <div class="camera-top">
+
+                            <span class="camera-label">
+                                YOU
+                            </span>
+
+                            <span
+                                class="camera-status"
+                                id="yourCameraStatus"
+                            >
+                                ●
+                            </span>
+
+                        </div>
+
+
+                        <video
+                            id="localCinemaVideo"
+                            autoplay
+                            muted
+                            playsinline
+                        ></video>
+
+
+                        <div
+                            class="camera-placeholder"
+                            id="localCinemaPlaceholder"
+                        >
+
+                            <div
+                                class="camera-avatar"
+                                id="localCinemaAvatar"
+                            >
+                                P
+                            </div>
+
+                            <p>
+                                Camera is off
+                            </p>
+
+                        </div>
+
+
+                        <div class="camera-name">
+
+                            <span id="yourCinemaName">
+                                You
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- FRIEND CAMERA -->
+
+                    <article class="cinema-camera-card">
+
+                        <div class="camera-top">
+
+                            <span class="camera-label">
+                                FRIEND
+                            </span>
+
+                            <span
+                                class="camera-status offline"
+                                id="friendCameraStatus"
+                            >
+                                ●
+                            </span>
+
+                        </div>
+
+
+                        <video
+                            id="remoteCinemaVideo"
+                            autoplay
+                            playsinline
+                        ></video>
+
+
+                        <div
+                            class="camera-placeholder"
+                            id="remoteCinemaPlaceholder"
+                        >
+
+                            <div
+                                class="camera-avatar partner"
+                                id="partnerCinemaAvatar"
+                            >
+                                ?
+                            </div>
+
+                            <p id="partnerCinemaText">
+                                Waiting for your friend
+                            </p>
+
+                        </div>
+
+
+                        <div class="camera-name">
+
+                            <span id="partnerCinemaName">
+                                Your friend
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                </section>
+
+
+
+                <!-- =================================
+                     CALL + SNAP CONTROLS
+                ================================== -->
+
+                <div class="cinema-call-controls">
+
+
+                    <button
+                        type="button"
+                        class="call-control"
+                        id="cinemaMicButton"
+                        title="Mute microphone"
+                    >
+
+                        <span class="control-icon">
+                            🎙
+                        </span>
+
+                        <span class="control-text">
+                            Mic
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="call-control"
+                        id="cinemaCameraButton"
+                        title="Turn camera off"
+                    >
+
+                        <span class="control-icon">
+                            📹
+                        </span>
+
+                        <span class="control-text">
+                            Camera
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="call-control snap-control"
+                        id="cinemaSnapButton"
+                        title="Capture a cinema memory"
+                    >
+
+                        <span class="control-icon">
+                            📸
+                        </span>
+
+                        <span class="control-text">
+                            Snap
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="call-control leave-control"
+                        id="cinemaLeaveButton"
+                        title="Leave cinema"
+                    >
+
+                        <span class="control-icon">
+                            ←
+                        </span>
+
+                        <span class="control-text">
+                            Home
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =====================================
+                 RIGHT: CHAT + MOVIE INFO
+            ====================================== -->
+
+            <aside class="cinema-side">
+
+
+                <!-- CHAT -->
+
+                <section class="cinema-chat">
+
+                    <div class="chat-header">
+
+                        <div>
+
+                            <span class="section-label">
+                                CHAT
+                            </span>
+
+                            <h3>
+                                Commentary corner
+                            </h3>
+
+                        </div>
+
+
+                        <span
+                            class="chat-status"
+                            id="cinemaChatStatus"
+                        >
+
+                            <span></span>
+
+                            Offline
+
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="messages"
+                        id="cinemaMessages"
+                    >
+
+                        <div class="chat-empty">
+
+                            <div>💬</div>
+
+                            <p>
+                                The best movie commentary
+                                starts here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form
+                        class="chat-input-area"
+                        id="cinemaChatForm"
+                    >
+
+                        <input
+                            type="text"
+                            id="cinemaChatInput"
+                            placeholder="Say something..."
+                            autocomplete="off"
+                            maxlength="500"
+                        >
+
+                        <button
+                            type="submit"
+                            aria-label="Send message"
+                        >
+                            ↑
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+
+                <!-- MOVIE INFO -->
+
+                <section class="movie-info-card">
+
+                    <span class="section-label">
+                        MOVIE ROOM
+                    </span>
+
+                    <h3>
+                        Make it yours.
+                    </h3>
+
+                    <p>
+                        Pick a video, watch together,
+                        talk, react, and capture the
+                        best moments.
+                    </p>
+
+
+                    <div class="movie-info-points">
+
+                        <span>🎬 Shared screen</span>
+
+                        <span>📹 Live together</span>
+
+                        <span>📸 Cinema snaps</span>
+
+                    </div>
+
+                </section>
+
+
+            </aside>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             BOTTOM NAVIGATION
+        ========================================== -->
+
+        <nav class="feature-dock">
+
+
+            <a
+                href="home.html"
+                class="dock-item"
+            >
+
+                <span class="dock-icon">
+                    ⌂
+                </span>
+
+                <span>
+                    Home
+                </span>
+
+            </a>
+
+
+            <a
+                href="cinema.html"
+                class="dock-item active"
+            >
+
+                <span class="dock-icon">
+                    🎬
+                </span>
+
+                <span>
+                    Cinema
+                </span>
+
+            </a>
+
+
+            <a
+                href="memories.html"
+                class="dock-item"
+            >
+
+                <span class="dock-icon">
+                    📸
+                </span>
+
+                <span>
+                    Memories
+                </span>
+
+            </a>
+
+
+            <a
+                href="notes.html"
+                class="dock-item"
+            >
+
+                <span class="dock-icon">
+                    📝
+                </span>
+
+                <span>
+                    Notes
+                </span>
+
+            </a>
+
+
+            <a
+                href="canvas.html"
+                class="dock-item"
+            >
+
+                <span class="dock-icon">
+                    🎨
+                </span>
+
+                <span>
+                    Canvas
+                </span>
+
+            </a>
+
+
+            <a
+                href="plant.html"
+                class="dock-item"
+            >
+
+                <span class="dock-icon">
+                    🪴
+                </span>
+
+                <span>
+                    Plant
+                </span>
+
+            </a>
+
+
+            <button
+                type="button"
+                class="dock-item more-button"
+                id="cinemaMoreButton"
+            >
+
+                <span class="dock-icon">
+                    •••
+                </span>
+
+                <span>
+                    More
+                </span>
+
+            </button>
+
+
+        </nav>
+
+
+
+        <!-- =========================================
+             MORE MENU
+        ========================================== -->
+
+        <div
+            class="more-menu"
+            id="cinemaMoreMenu"
+        >
+
+            <a href="surprises.html">
+                <span>🎁</span>
+                Surprises
+            </a>
+
+            <a href="radio.html">
+                <span>📻</span>
+                Radio
+            </a>
+
+            <a href="tv.html">
+                <span>📺</span>
+                TV
+            </a>
+
+            <a href="outside.html">
+                <span>🌌</span>
+                Outside
+            </a>
+
+            <a href="settings.html">
+                <span>⚙️</span>
+                Settings
+            </a>
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- SNAP FLASH -->
+
+    <div
+        class="snap-flash"
+        id="cinemaSnapFlash"
+    ></div>
+
+
+
+    <!-- LEAVE MODAL -->
+
+    <div
+        class="leave-modal"
+        id="cinemaLeaveModal"
+    >
+
+        <div
+            class="modal-backdrop"
+            id="cinemaLeaveBackdrop"
+        ></div>
+
+
+        <div class="leave-modal-card">
+
+            <span class="section-label">
+                LEAVE CINEMA
+            </span>
+
+            <h2>
+                Back to home?
+            </h2>
+
+            <p>
+                Your movie night can continue
+                whenever you come back.
+            </p>
+
+
+            <div class="leave-actions">
+
+                <button
+                    type="button"
+                    class="cancel-leave"
+                    id="cancelCinemaLeave"
+                >
+                    Stay
+                </button>
+
+
+                <button
+                    type="button"
+                    class="confirm-leave"
+                    id="confirmCinemaLeave"
+                >
+                    Go home
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/config.js"></script>
+
+    <script src="js/cinema.js"></script>
+
+</body>
+
+</html>

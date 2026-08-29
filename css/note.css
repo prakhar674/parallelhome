@@ -1,0 +1,1097 @@
+/* =========================================================
+   PARALLEL — NOTES
+   File: public/css/note.css
+========================================================= */
+
+
+/* =========================================================
+   BASE
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    color: #263238;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            #f8e8dc,
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            #dce8e0,
+            transparent 35%
+        ),
+        #eef1ed;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.note-page {
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 20px;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.note-header {
+    width: 100%;
+    max-width: 1600px;
+
+    margin: 0 auto 20px;
+    padding: 14px 18px;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+
+    border: 1px solid rgba(38, 50, 56, 0.08);
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.72);
+
+    backdrop-filter: blur(18px);
+}
+
+.parallel-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #263238;
+    text-decoration: none;
+}
+
+.logo-mark {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 14px;
+
+    background: #d87855;
+    color: #ffffff;
+
+    font-weight: 800;
+}
+
+.logo-name {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.note-room-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    color: #7c8983;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #8ca7a0;
+
+    animation: statusPulse 2s infinite;
+}
+
+.note-room-info strong {
+    margin-left: 4px;
+
+    color: #52615b;
+}
+
+.header-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+}
+
+.save-status {
+    color: #84928d;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.header-button {
+    min-height: 42px;
+
+    padding: 0 16px;
+
+    border: none;
+    border-radius: 13px;
+
+    background: #263238;
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.header-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(38, 50, 56, 0.16);
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.note-layout {
+    width: 100%;
+    max-width: 1600px;
+
+    min-height: calc(100vh - 120px);
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr) 280px;
+    gap: 18px;
+
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   LEFT SIDEBAR
+========================================================= */
+
+.notes-sidebar {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 700px;
+
+    padding: 20px;
+
+    border: 1px solid rgba(38, 50, 56, 0.08);
+    border-radius: 28px;
+
+    background: rgba(255, 255, 255, 0.68);
+
+    backdrop-filter: blur(18px);
+}
+
+.sidebar-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.eyebrow {
+    display: block;
+
+    color: #84928d;
+
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.sidebar-top h1 {
+    margin: 7px 0 0;
+
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 500;
+}
+
+.new-note-button {
+    min-height: 38px;
+
+    padding: 0 12px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #d87855;
+    color: #ffffff;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.new-note-button:hover {
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-box {
+    margin-top: 22px;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    height: 46px;
+
+    padding: 0 13px;
+
+    border: 1px solid rgba(38, 50, 56, 0.07);
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    color: #84928d;
+}
+
+.search-box span {
+    font-size: 18px;
+}
+
+.search-box input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #52615b;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   NOTES LIST
+========================================================= */
+
+.notes-list {
+    flex: 1;
+
+    margin-top: 14px;
+
+    overflow-y: auto;
+
+    padding-right: 3px;
+}
+
+.notes-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.notes-list::-webkit-scrollbar-thumb {
+    border-radius: 20px;
+
+    background: #d8dfda;
+}
+
+.note-item {
+    width: 100%;
+
+    margin-bottom: 7px;
+    padding: 13px;
+
+    border: 1px solid transparent;
+    border-radius: 16px;
+
+    background: transparent;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.note-item:hover {
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.note-item.active {
+    border-color: rgba(216, 120, 85, 0.14);
+
+    background: #ffffff;
+
+    box-shadow:
+        0 8px 22px
+        rgba(38, 50, 56, 0.05);
+}
+
+.note-item-title {
+    overflow: hidden;
+
+    margin-bottom: 5px;
+
+    color: #52615b;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.note-item-preview {
+    overflow: hidden;
+
+    color: #9aa6a1;
+
+    font-size: 8px;
+    line-height: 1.5;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.note-item-date {
+    margin-top: 8px;
+
+    color: #b0bab5;
+
+    font-size: 7px;
+}
+
+.note-item.pinned .note-item-title::after {
+    content: " ✦";
+
+    color: #d87855;
+}
+
+.sidebar-bottom {
+    padding-top: 14px;
+
+    border-top: 1px solid rgba(38, 50, 56, 0.07);
+
+    color: #9aa6a1;
+
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   EDITOR SECTION
+========================================================= */
+
+.editor-section {
+    min-width: 0;
+
+    min-height: 700px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px;
+
+    border: 1px solid rgba(38, 50, 56, 0.08);
+    border-radius: 28px;
+
+    background: rgba(255, 255, 255, 0.62);
+
+    backdrop-filter: blur(18px);
+}
+
+
+/* =========================================================
+   EDITOR HEADER
+========================================================= */
+
+.editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 16px;
+}
+
+.editor-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.editor-label {
+    color: #84928d;
+
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.4px;
+}
+
+.last-edited {
+    color: #a1aca7;
+
+    font-size: 8px;
+}
+
+.editor-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.editor-action {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #edf0eb;
+    color: #65736d;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.editor-action:hover {
+    transform: translateY(-2px);
+
+    background: #f6e7df;
+}
+
+.editor-action.active {
+    background: #f6e7df;
+    color: #d87855;
+}
+
+
+/* =========================================================
+   EDITOR CARD
+========================================================= */
+
+.editor-card {
+    flex: 1;
+
+    min-height: 580px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px;
+
+    border: 1px solid rgba(38, 50, 56, 0.06);
+    border-radius: 22px;
+
+    background: #fffdf9;
+
+    box-shadow:
+        inset 0 0 40px
+        rgba(38, 50, 56, 0.015);
+}
+
+.note-title-input {
+    width: 100%;
+
+    margin-bottom: 18px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #263238;
+
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 500;
+}
+
+.note-title-input::placeholder {
+    color: #b5bdb9;
+}
+
+.note-content-input {
+    width: 100%;
+    flex: 1;
+
+    min-height: 400px;
+
+    border: none;
+    outline: none;
+
+    resize: none;
+
+    background: transparent;
+
+    color: #52615b;
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.note-content-input::placeholder {
+    color: #aeb7b2;
+}
+
+
+/* =========================================================
+   EDITOR FOOTER
+========================================================= */
+
+.editor-footer {
+    padding-top: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #9aa6a1;
+
+    font-size: 8px;
+}
+
+.autosave-text {
+    color: #8ca7a0;
+}
+
+
+/* =========================================================
+   RIGHT INFO PANEL
+========================================================= */
+
+.note-info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.info-card,
+.quick-card,
+.details-card {
+    padding: 22px;
+
+    border: 1px solid rgba(38, 50, 56, 0.08);
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.68);
+
+    backdrop-filter: blur(18px);
+}
+
+.info-card {
+    position: relative;
+
+    overflow: hidden;
+}
+
+.info-icon {
+    width: 54px;
+    height: 54px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 18px;
+
+    border-radius: 50%;
+
+    background: #f6e7df;
+    color: #d87855;
+
+    font-size: 23px;
+}
+
+.info-card h2 {
+    margin: 9px 0 0;
+
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.info-card p {
+    margin: 13px 0 0;
+
+    color: #84928d;
+
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.quick-title {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #84928d;
+
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+}
+
+.quick-note {
+    width: 100%;
+
+    min-height: 42px;
+
+    margin-bottom: 7px;
+    padding: 0 12px;
+
+    border: 1px solid rgba(38, 50, 56, 0.06);
+    border-radius: 12px;
+
+    background: #ffffff;
+    color: #65736d;
+
+    text-align: left;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.quick-note:last-child {
+    margin-bottom: 0;
+}
+
+.quick-note:hover {
+    transform: translateX(3px);
+
+    border-color: rgba(216, 120, 85, 0.25);
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 10px 0;
+
+    border-bottom:
+        1px solid rgba(38, 50, 56, 0.06);
+
+    color: #84928d;
+
+    font-size: 8px;
+}
+
+.detail-row:last-child {
+    padding-bottom: 0;
+
+    border-bottom: none;
+}
+
+.detail-row strong {
+    color: #65736d;
+
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   MOBILE NEW NOTE
+========================================================= */
+
+.mobile-new-note {
+    position: fixed;
+
+    right: 18px;
+    bottom: 18px;
+
+    z-index: 30;
+
+    width: 58px;
+    height: 58px;
+
+    display: none;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #d87855;
+    color: #ffffff;
+
+    font-size: 27px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 14px 30px
+        rgba(216, 120, 85, 0.3);
+}
+
+
+/* =========================================================
+   DELETE MODAL
+========================================================= */
+
+.delete-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.delete-modal.active {
+    display: flex;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(38, 50, 56, 0.42);
+
+    backdrop-filter: blur(8px);
+}
+
+.delete-modal-card {
+    position: relative;
+    z-index: 2;
+
+    width: min(100%, 400px);
+
+    padding: 32px;
+
+    border-radius: 28px;
+
+    background: #fffdf9;
+
+    text-align: center;
+
+    box-shadow:
+        0 30px 80px
+        rgba(38, 50, 56, 0.22);
+}
+
+.delete-icon {
+    width: 65px;
+    height: 65px;
+
+    display: grid;
+    place-items: center;
+
+    margin: 0 auto 17px;
+
+    border-radius: 50%;
+
+    background: #f6e7df;
+
+    font-size: 25px;
+}
+
+.delete-modal-card h2 {
+    margin: 10px 0 0;
+
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.delete-modal-card p {
+    margin: 11px 0 0;
+
+    color: #84928d;
+
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.delete-actions {
+    margin-top: 24px;
+
+    display: flex;
+    gap: 9px;
+}
+
+.delete-actions button {
+    flex: 1;
+
+    min-height: 46px;
+
+    border: none;
+    border-radius: 13px;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.cancel-delete {
+    background: #edf0eb;
+    color: #65736d;
+}
+
+.confirm-delete {
+    background: #d87855;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes statusPulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 0
+            rgba(140, 167, 160, 0.45);
+    }
+
+    50% {
+        box-shadow:
+            0 0 0 6px
+            rgba(140, 167, 160, 0);
+    }
+
+}
+
+
+/* =========================================================
+   LARGE TABLET
+========================================================= */
+
+@media (max-width: 1250px) {
+
+    .note-layout {
+        grid-template-columns:
+            250px minmax(0, 1fr);
+    }
+
+    .note-info-panel {
+        grid-column: 1 / -1;
+
+        display: grid;
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .note-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .notes-sidebar {
+        min-height: 600px;
+    }
+
+    .editor-section {
+        min-height: 600px;
+    }
+
+    .editor-card {
+        min-height: 480px;
+    }
+
+    .note-info-panel {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .note-page {
+        padding: 10px;
+    }
+
+    .note-header {
+        margin-bottom: 12px;
+        padding: 11px;
+
+        grid-template-columns: auto 1fr auto;
+        gap: 8px;
+
+        border-radius: 18px;
+    }
+
+    .logo-name {
+        display: none;
+    }
+
+    .note-room-info {
+        overflow: hidden;
+
+        white-space: nowrap;
+
+        font-size: 8px;
+    }
+
+    .note-room-info strong {
+        display: none;
+    }
+
+    .save-status {
+        display: none;
+    }
+
+    .header-button {
+        min-height: 40px;
+
+        padding: 0 12px;
+    }
+
+    .note-layout {
+        display: block;
+
+        min-height: auto;
+    }
+
+    .notes-sidebar {
+        display: none;
+    }
+
+    .editor-section {
+        min-height: calc(100vh - 90px);
+
+        padding: 15px;
+
+        border-radius: 22px;
+    }
+
+    .editor-card {
+        min-height: 500px;
+
+        padding: 20px;
+
+        border-radius: 18px;
+    }
+
+    .note-title-input {
+        margin-bottom: 14px;
+
+        font-size: 28px;
+    }
+
+    .note-content-input {
+        min-height: 380px;
+
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .note-info-panel {
+        display: none;
+    }
+
+    .mobile-new-note {
+        display: grid;
+        place-items: center;
+    }
+
+    .editor-footer {
+        padding-bottom: 5px;
+    }
+
+    .autosave-text {
+        display: none;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .note-room-info {
+        display: none;
+    }
+
+    .note-header {
+        grid-template-columns: 1fr auto;
+    }
+
+    .editor-section {
+        padding: 10px;
+    }
+
+    .editor-card {
+        padding: 16px;
+    }
+
+    .note-title-input {
+        font-size: 24px;
+    }
+
+}

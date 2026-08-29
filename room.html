@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Room — Parallel</title>
+
+    <link
+        rel="stylesheet"
+        href="css/room.css"
+    >
+</head>
+
+
+<body class="room-body">
+
+    <main class="room-page">
+
+
+        <!-- ================= HEADER ================= -->
+
+        <header class="room-header">
+
+            <a
+                href="home.html"
+                class="parallel-logo"
+            >
+                <div class="logo-mark">P</div>
+
+                <span class="logo-name">
+                    Parallel
+                </span>
+            </a>
+
+
+            <div class="room-status">
+
+                <span class="live-dot"></span>
+
+                <span>
+                    ROOM LIVE
+                </span>
+
+                <strong id="roomCode">
+                    ROOM ----
+                </strong>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    id="inviteButton"
+                    class="header-button"
+                    type="button"
+                >
+                    ＋ Invite
+                </button>
+
+                <button
+                    id="leaveRoomButton"
+                    class="leave-button"
+                    type="button"
+                >
+                    Leave
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ================= MAIN LAYOUT ================= -->
+
+        <section class="room-layout">
+
+
+            <!-- ================= VIDEO AREA ================= -->
+
+            <section class="video-section">
+
+                <div class="video-grid">
+
+
+                    <!-- YOUR VIDEO -->
+
+                    <article class="video-card local-card">
+
+                        <div class="video-top">
+
+                            <span class="person-label">
+                                <span class="camera-dot"></span>
+                                <span id="localUserName">
+                                    You
+                                </span>
+                            </span>
+
+                            <span class="you-badge">
+                                YOU
+                            </span>
+
+                        </div>
+
+
+                        <video
+                            id="localVideo"
+                            autoplay
+                            playsinline
+                            muted
+                        ></video>
+
+
+                        <div
+                            class="video-placeholder"
+                            id="localPlaceholder"
+                        >
+
+                            <div
+                                class="avatar-placeholder"
+                                id="localAvatar"
+                            >
+                                P
+                            </div>
+
+                            <p>
+                                Starting camera...
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- FRIEND VIDEO -->
+
+                    <article class="video-card remote-card">
+
+                        <div class="video-top">
+
+                            <span class="person-label">
+
+                                <span
+                                    class="camera-dot waiting"
+                                ></span>
+
+                                <span id="remoteUserName">
+                                    Your friend
+                                </span>
+
+                            </span>
+
+                            <span
+                                class="connection-badge"
+                                id="connectionStatus"
+                            >
+                                WAITING
+                            </span>
+
+                        </div>
+
+
+                        <video
+                            id="remoteVideo"
+                            autoplay
+                            playsinline
+                        ></video>
+
+
+                        <div
+                            class="video-placeholder"
+                            id="remotePlaceholder"
+                        >
+
+                            <div class="friend-placeholder">
+
+                                <div class="friend-avatar">
+                                    ✦
+                                </div>
+
+                                <h3>
+                                    Waiting for your friend
+                                </h3>
+
+                                <p>
+                                    Share the invite to bring
+                                    them into this room.
+                                </p>
+
+
+                                <button
+                                    id="inviteFriendButton"
+                                    class="invite-friend-button"
+                                    type="button"
+                                >
+                                    Copy invite
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- ================= ROOM CONTROLS ================= -->
+
+                <div class="room-controls">
+
+                    <button
+                        class="control-button"
+                        id="micButton"
+                        type="button"
+                        title="Mute microphone"
+                    >
+
+                        <span class="control-icon">
+                            🎙
+                        </span>
+
+                        <span class="control-text">
+                            Mic
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        class="control-button"
+                        id="cameraButton"
+                        type="button"
+                        title="Turn camera off"
+                    >
+
+                        <span class="control-icon">
+                            📹
+                        </span>
+
+                        <span class="control-text">
+                            Camera
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        class="snap-button"
+                        id="snapButton"
+                        type="button"
+                    >
+
+                        <span class="snap-ring"></span>
+
+                        <span>
+                            SNAP
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        class="control-button"
+                        id="windowButton"
+                        type="button"
+                        title="Open room window"
+                    >
+
+                        <span class="control-icon">
+                            ▣
+                        </span>
+
+                        <span class="control-text">
+                            Window
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        class="control-button"
+                        id="fullscreenButton"
+                        type="button"
+                        title="Fullscreen"
+                    >
+
+                        <span class="control-icon">
+                            ⛶
+                        </span>
+
+                        <span class="control-text">
+                            Fullscreen
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= SIDE WINDOW ================= -->
+
+            <aside
+                class="room-window"
+                id="roomWindow"
+            >
+
+
+                <!-- WINDOW HEADER -->
+
+                <div class="window-header">
+
+                    <div>
+
+                        <span class="window-label">
+                            TOGETHER NOW
+                        </span>
+
+                        <h2>
+                            The little window
+                        </h2>
+
+                    </div>
+
+
+                    <button
+                        id="closeWindowButton"
+                        class="close-window-button"
+                        type="button"
+                        title="Close window"
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+
+
+                <!-- TABS -->
+
+                <div class="window-tabs">
+
+                    <button
+                        class="window-tab active"
+                        type="button"
+                        data-tab="chat"
+                    >
+                        Chat
+                    </button>
+
+                    <button
+                        class="window-tab"
+                        type="button"
+                        data-tab="notes"
+                    >
+                        Notes
+                    </button>
+
+                </div>
+
+
+
+                <!-- CHAT PANEL -->
+
+                <div
+                    class="window-panel active"
+                    id="chatPanel"
+                >
+
+                    <div
+                        class="chat-messages"
+                        id="chatMessages"
+                    >
+
+                        <div class="chat-empty">
+
+                            <div class="chat-empty-icon">
+                                ☺
+                            </div>
+
+                            <h3>
+                                Say hi 👋
+                            </h3>
+
+                            <p>
+                                Your conversation will
+                                appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form
+                        class="chat-form"
+                        id="chatForm"
+                    >
+
+                        <input
+                            type="text"
+                            id="chatInput"
+                            placeholder="Type something..."
+                            maxlength="500"
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="submit"
+                            aria-label="Send message"
+                        >
+                            ↑
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+
+                <!-- NOTES PANEL -->
+
+                <div
+                    class="window-panel"
+                    id="notesPanel"
+                >
+
+                    <div class="notes-area">
+
+                        <span class="notes-title">
+                            ROOM NOTES
+                        </span>
+
+                        <textarea
+                            id="roomNotes"
+                            placeholder="Write something for later..."
+                            maxlength="2000"
+                        ></textarea>
+
+                        <p>
+                            Saved automatically on this device.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </aside>
+
+        </section>
+
+
+
+        <!-- ================= CLOSED WINDOW BUTTON ================= -->
+
+        <button
+            class="open-window-button"
+            id="openWindowButton"
+            type="button"
+        >
+
+            <span>
+                ▣
+            </span>
+
+            Open little window
+
+        </button>
+
+
+
+        <!-- ================= SNAP FLASH ================= -->
+
+        <div
+            class="snap-flash"
+            id="snapFlash"
+        ></div>
+
+
+
+        <!-- ================= INVITE MODAL ================= -->
+
+        <div
+            class="invite-modal"
+            id="inviteModal"
+        >
+
+            <div
+                class="modal-backdrop"
+                id="inviteModalBackdrop"
+            ></div>
+
+
+            <div class="invite-modal-card">
+
+                <button
+                    class="modal-close"
+                    id="closeInviteModal"
+                    type="button"
+                >
+                    ×
+                </button>
+
+
+                <div class="invite-symbol">
+                    ✦
+                </div>
+
+                <span class="window-label">
+                    INVITE A FRIEND
+                </span>
+
+                <h2>
+                    Come hang out
+                </h2>
+
+                <p>
+                    Send this room link to your friend.
+                    When the real backend is connected,
+                    both of you will automatically join
+                    the same live room.
+                </p>
+
+
+                <div class="invite-link-box">
+
+                    <input
+                        id="inviteLink"
+                        type="text"
+                        readonly
+                    >
+
+                    <button
+                        id="copyInviteButton"
+                        type="button"
+                    >
+                        Copy
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= LEAVE MODAL ================= -->
+
+        <div
+            class="leave-modal"
+            id="leaveModal"
+        >
+
+            <div
+                class="modal-backdrop"
+                id="leaveModalBackdrop"
+            ></div>
+
+
+            <div class="leave-modal-card">
+
+                <div class="leave-icon">
+                    ←
+                </div>
+
+                <span class="window-label">
+                    LEAVING SO SOON?
+                </span>
+
+                <h2>
+                    Leave this room?
+                </h2>
+
+                <p>
+                    Your camera and microphone will stop
+                    when you leave.
+                </p>
+
+
+                <div class="leave-actions">
+
+                    <button
+                        class="stay-button"
+                        id="cancelLeaveButton"
+                        type="button"
+                    >
+                        Stay
+                    </button>
+
+                    <button
+                        class="confirm-leave-button"
+                        id="confirmLeaveButton"
+                        type="button"
+                    >
+                        Leave room
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+    <script src="js/room.js"></script>
+
+</body>
+
+</html>

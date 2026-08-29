@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Flash Room | Creative Canvas</title>
+
+  <link rel="stylesheet" href="canvas.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+
+    <a href="index.html" class="back-btn">←</a>
+
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+
+      <div>
+        <h1>Memory Canvas</h1>
+        <p>draw, create & keep memories</p>
+      </div>
+    </div>
+
+    <button id="saveBtn" class="save-btn">
+      Save ✦
+    </button>
+
+  </header>
+
+
+  <main class="app">
+
+    <!-- LEFT TOOLS -->
+    <aside class="toolbar">
+
+      <p class="tool-heading">CREATE</p>
+
+      <button class="tool active" id="drawBtn">
+        <span>✏️</span>
+        Draw
+      </button>
+
+      <button class="tool" id="eraserBtn">
+        <span>🧽</span>
+        Eraser
+      </button>
+
+      <button class="tool" id="noteBtn">
+        <span>📝</span>
+        Note
+      </button>
+
+      <button class="tool" id="photoBtn">
+        <span>📷</span>
+        Photo
+      </button>
+
+      <button class="tool" id="stickerBtn">
+        <span>✨</span>
+        Sticker
+      </button>
+
+      <div class="tool-line"></div>
+
+      <button class="tool clear-tool" id="clearDrawBtn">
+        <span>⌫</span>
+        Clear
+      </button>
+
+    </aside>
+
+
+    <!-- CREATIVE AREA -->
+    <section class="canvas-area">
+
+      <div id="board" class="board">
+
+        <div class="board-title">
+          ✦ OUR CREATIVE SPACE
+        </div>
+
+        <!-- ACTUAL DRAWING CANVAS -->
+        <canvas id="drawingCanvas"></canvas>
+
+        <!-- ITEMS GO HERE -->
+        <div id="itemsLayer" class="items-layer">
+
+          <div class="sticky yellow default-note">
+            <span class="delete-item">×</span>
+
+            <div contenteditable="true">
+              Draw something silly.
+              Add something beautiful.
+              Keep the moment ✦
+            </div>
+          </div>
+
+          <div class="photo-card default-photo">
+            <span class="delete-item">×</span>
+
+            <div class="photo-placeholder">
+              📸
+              <small>Add a favourite photo</small>
+            </div>
+
+            <p>little flash moment ♡</p>
+          </div>
+
+          <div class="sticker flower">🌷</div>
+          <div class="sticker sparkle">✨</div>
+          <div class="sticker heart">🫶</div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RIGHT PANEL -->
+    <aside class="panel">
+
+      <!-- DRAWING -->
+      <section class="panel-section">
+
+        <p class="panel-title">DRAW</p>
+
+        <div class="colour-options">
+
+          <button class="brush-colour active"
+            data-colour="#403a34"></button>
+
+          <button class="brush-colour"
+            data-colour="#d78383"></button>
+
+          <button class="brush-colour"
+            data-colour="#7da0b3"></button>
+
+          <button class="brush-colour"
+            data-colour="#849d7b"></button>
+
+          <button class="brush-colour"
+            data-colour="#d39a68"></button>
+
+        </div>
+
+        <label class="brush-size">
+          Brush size
+
+          <input
+            type="range"
+            id="brushSize"
+            min="2"
+            max="30"
+            value="5"
+          >
+        </label>
+
+      </section>
+
+
+      <!-- WALL COLOUR -->
+      <section class="panel-section">
+
+        <p class="panel-title">CANVAS COLOUR</p>
+
+        <div class="wall-colours">
+
+          <button class="wall-colour active"
+            data-colour="#fffaf2"></button>
+
+          <button class="wall-colour"
+            data-colour="#e7f0f2"></button>
+
+          <button class="wall-colour"
+            data-colour="#e8eee4"></button>
+
+          <button class="wall-colour"
+            data-colour="#f7e5d7"></button>
+
+          <button class="wall-colour"
+            data-colour="#f3dddd"></button>
+
+        </div>
+
+      </section>
+
+
+      <!-- STICKERS -->
+      <section class="panel-section">
+
+        <p class="panel-title">LITTLE THINGS</p>
+
+        <div class="sticker-grid">
+
+          <button>🌷</button>
+          <button>🫶</button>
+          <button>✨</button>
+          <button>📸</button>
+          <button>🎀</button>
+          <button>⭐</button>
+          <button>☁️</button>
+          <button>💌</button>
+
+        </div>
+
+      </section>
+
+
+      <!-- NOTE COLOUR -->
+      <section class="panel-section">
+
+        <p class="panel-title">NEW NOTE</p>
+
+        <div class="note-options">
+
+          <button data-note="yellow"></button>
+          <button data-note="blue"></button>
+          <button data-note="green"></button>
+          <button data-note="peach"></button>
+
+        </div>
+
+      </section>
+
+
+      <div class="tip">
+        ✦ Choose Draw and create directly on your memory wall.
+      </div>
+
+    </aside>
+
+  </main>
+
+
+  <!-- PHOTO INPUT -->
+  <input
+    type="file"
+    id="photoInput"
+    accept="image/*"
+    hidden
+  >
+
+
+  <script src="canvas.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Your Parallel dashboard."
+    >
+
+    <title>Dashboard — Parallel</title>
+
+    <!-- Shared CSS -->
+    <link
+        rel="stylesheet"
+        href="css/global.css"
+    >
+
+    <!-- Dashboard CSS -->
+    <link
+        rel="stylesheet"
+        href="css/dashboard.css"
+    >
+
+</head>
+
+
+<body class="dashboard-body">
+
+
+    <main class="dashboard-page">
+
+
+        <!-- =============================================
+             HEADER
+        ============================================== -->
+
+        <header class="dashboard-header">
+
+
+            <a
+                href="dashboard.html"
+                class="dashboard-brand"
+            >
+
+                <span class="brand-symbol">
+                    P
+                </span>
+
+                <span class="brand-name">
+                    Parallel
+                </span>
+
+            </a>
+
+
+            <div class="dashboard-user">
+
+
+                <div class="user-info">
+
+                    <span class="user-greeting">
+                        Welcome back
+                    </span>
+
+                    <strong id="headerUserName">
+                        Friend
+                    </strong>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="header-avatar"
+                    id="headerAvatar"
+                    aria-label="Open profile"
+                >
+                    ✦
+                </button>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =============================================
+             HERO
+        ============================================== -->
+
+        <section class="dashboard-hero">
+
+
+            <div class="hero-content">
+
+
+                <p class="dashboard-eyebrow">
+                    YOUR LITTLE CORNER OF THE INTERNET
+                </p>
+
+
+                <h1>
+                    Make a space
+                    <span>for the two of you.</span>
+                </h1>
+
+
+                <p class="dashboard-description">
+                    Create your own little world, invite your
+                    person, and make it completely yours.
+                </p>
+
+
+            </div>
+
+
+            <!-- Decorative world -->
+
+            <div
+                class="hero-world"
+                aria-hidden="true"
+            >
+
+                <span class="world-star star-one">
+                    ✦
+                </span>
+
+                <span class="world-star star-two">
+                    ✧
+                </span>
+
+                <span class="world-star star-three">
+                    ✦
+                </span>
+
+
+                <div class="world-cloud cloud-one"></div>
+
+                <div class="world-cloud cloud-two"></div>
+
+
+                <div class="world-home">
+
+                    <div class="world-roof"></div>
+
+                    <div class="world-house">
+
+                        <span class="world-window"></span>
+
+                        <span class="world-window"></span>
+
+                        <span class="world-door"></span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="world-ground"></div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =============================================
+             SPACE ACTIONS
+        ============================================== -->
+
+        <section class="space-section">
+
+
+            <div class="section-heading">
+
+                <p class="section-eyebrow">
+                    GET STARTED
+                </p>
+
+
+                <h2>
+                    Your Parallel begins here.
+                </h2>
+
+            </div>
+
+
+
+            <div class="space-grid">
+
+
+                <!-- =====================================
+                     CREATE SPACE
+                ====================================== -->
+
+                <button
+                    type="button"
+                    class="space-card create-space-card"
+                    id="createSpaceButton"
+                >
+
+
+                    <div class="space-card-icon">
+
+                        <span>
+                            +
+                        </span>
+
+                    </div>
+
+
+                    <div class="space-card-content">
+
+                        <span class="space-card-label">
+                            START SOMETHING NEW
+                        </span>
+
+
+                        <h3>
+                            Create a Space
+                        </h3>
+
+
+                        <p>
+                            Make a private little place and
+                            invite someone special to join you.
+                        </p>
+
+                    </div>
+
+
+                    <span class="space-card-arrow">
+                        →
+                    </span>
+
+
+                </button>
+
+
+
+                <!-- =====================================
+                     JOIN SPACE
+                ====================================== -->
+
+                <button
+                    type="button"
+                    class="space-card join-space-card"
+                    id="joinSpaceButton"
+                >
+
+
+                    <div class="space-card-icon">
+
+                        <span>
+                            ↗
+                        </span>
+
+                    </div>
+
+
+                    <div class="space-card-content">
+
+                        <span class="space-card-label">
+                            ALREADY HAVE A CODE?
+                        </span>
+
+
+                        <h3>
+                            Join a Space
+                        </h3>
+
+
+                        <p>
+                            Enter the invite code your person
+                            shared with you and step inside.
+                        </p>
+
+                    </div>
+
+
+                    <span class="space-card-arrow">
+                        →
+                    </span>
+
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =============================================
+             CREATE SPACE MODAL
+        ============================================== -->
+
+        <div
+            class="modal"
+            id="createSpaceModal"
+            aria-hidden="true"
+        >
+
+
+            <div
+                class="modal-backdrop"
+                data-close-modal="create"
+            ></div>
+
+
+            <div
+                class="modal-card"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="createSpaceTitle"
+            >
+
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    data-close-modal="create"
+                    aria-label="Close"
+                >
+                    ×
+                </button>
+
+
+                <p class="modal-eyebrow">
+                    CREATE YOUR SPACE
+                </p>
+
+
+                <h2 id="createSpaceTitle">
+                    Give your world a name.
+                </h2>
+
+
+                <p class="modal-description">
+                    Don't overthink it. You can make it
+                    completely yours later.
+                </p>
+
+
+                <form
+                    id="createSpaceForm"
+                    novalidate
+                >
+
+
+                    <div class="modal-field">
+
+
+                        <label for="spaceName">
+                            Space name
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="spaceName"
+                            name="spaceName"
+                            maxlength="40"
+                            placeholder="Our little world"
+                            autocomplete="off"
+                            required
+                        >
+
+
+                        <small
+                            class="modal-error"
+                            id="createSpaceError"
+                        ></small>
+
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="modal-submit"
+                        id="createSpaceSubmit"
+                    >
+
+                        <span class="button-text">
+                            Create Parallel
+                        </span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+
+                </form>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =============================================
+             JOIN SPACE MODAL
+        ============================================== -->
+
+        <div
+            class="modal"
+            id="joinSpaceModal"
+            aria-hidden="true"
+        >
+
+
+            <div
+                class="modal-backdrop"
+                data-close-modal="join"
+            ></div>
+
+
+            <div
+                class="modal-card"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="joinSpaceTitle"
+            >
+
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    data-close-modal="join"
+                    aria-label="Close"
+                >
+                    ×
+                </button>
+
+
+                <p class="modal-eyebrow">
+                    JOIN A SPACE
+                </p>
+
+
+                <h2 id="joinSpaceTitle">
+                    You've got an invite.
+                </h2>
+
+
+                <p class="modal-description">
+                    Enter the space code shared with you.
+                </p>
+
+
+                <form
+                    id="joinSpaceForm"
+                    novalidate
+                >
+
+
+                    <div class="modal-field">
+
+
+                        <label for="spaceCode">
+                            Invite code
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="spaceCode"
+                            name="spaceCode"
+                            maxlength="12"
+                            placeholder="PAR-XXXX"
+                            autocomplete="off"
+                            required
+                        >
+
+
+                        <small
+                            class="modal-error"
+                            id="joinSpaceError"
+                        ></small>
+
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="modal-submit"
+                        id="joinSpaceSubmit"
+                    >
+
+                        <span class="button-text">
+                            Enter Space
+                        </span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+
+                </form>
+
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+    <!-- =============================================
+         SCRIPTS
+    ============================================== -->
+
+    <script src="js/config.js"></script>
+
+    <script src="js/dashboard.js"></script>
+
+
+</body>
+
+</html>

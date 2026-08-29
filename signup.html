@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Create your Parallel account."
+    >
+
+    <title>Join Parallel</title>
+
+    <!-- Shared styles -->
+    <link
+        rel="stylesheet"
+        href="css/global.css"
+    >
+
+    <!-- Authentication styles -->
+    <link
+        rel="stylesheet"
+        href="css/auth.css"
+    >
+
+</head>
+
+
+<body class="auth-body">
+
+
+    <main class="auth-page">
+
+
+        <!-- LEFT SIDE / VISUAL -->
+
+        <section class="auth-visual">
+
+
+            <a
+                href="index.html"
+                class="auth-brand"
+                aria-label="Back to Parallel home"
+            >
+
+                <span class="brand-symbol">
+                    P
+                </span>
+
+                <span class="brand-name">
+                    Parallel
+                </span>
+
+            </a>
+
+
+            <div class="auth-visual-content">
+
+
+                <p class="auth-eyebrow">
+                    YOUR WORLD STARTS HERE
+                </p>
+
+
+                <h1>
+                    Make a space
+                    <span>that feels yours.</span>
+                </h1>
+
+
+                <p>
+                    Create your account, invite your person,
+                    and start building your own little world
+                    together.
+                </p>
+
+
+                <div class="auth-mini-world">
+
+
+                    <div class="mini-sun"></div>
+
+                    <span class="mini-star star-a">✦</span>
+                    <span class="mini-star star-b">✧</span>
+                    <span class="mini-star star-c">✦</span>
+
+
+                    <div class="mini-house">
+
+                        <div class="house-roof"></div>
+
+                        <div class="house-body">
+
+                            <span class="house-window"></span>
+                            <span class="house-window"></span>
+
+                            <span class="house-door"></span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mini-person mini-person-one">
+                        <span></span>
+                    </div>
+
+                    <div class="mini-person mini-person-two">
+                        <span></span>
+                    </div>
+
+
+                    <div class="mini-ground"></div>
+
+                </div>
+
+
+            </div>
+
+
+            <p class="auth-visual-footer">
+                A shared space for two people.
+            </p>
+
+
+        </section>
+
+
+
+        <!-- RIGHT SIDE / FORM -->
+
+        <section class="auth-panel">
+
+
+            <div class="auth-form-wrapper">
+
+
+                <div class="auth-mobile-brand">
+
+                    <a
+                        href="index.html"
+                        class="auth-brand"
+                    >
+
+                        <span class="brand-symbol">
+                            P
+                        </span>
+
+                        <span class="brand-name">
+                            Parallel
+                        </span>
+
+                    </a>
+
+                </div>
+
+
+                <div class="auth-heading">
+
+                    <p class="form-label">
+                        CREATE ACCOUNT
+                    </p>
+
+                    <h2>
+                        Start your Parallel.
+                    </h2>
+
+                    <p>
+                        Just a few details and your space
+                        will be ready.
+                    </p>
+
+                </div>
+
+
+
+                <!-- SIGNUP FORM -->
+
+                <form
+                    id="signupForm"
+                    class="auth-form"
+                    novalidate
+                >
+
+
+                    <!-- NAME -->
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Your name
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="What should we call you?"
+                            autocomplete="name"
+                            required
+                        >
+
+
+                        <small
+                            class="form-error"
+                            id="nameError"
+                        ></small>
+
+                    </div>
+
+
+
+                    <!-- USERNAME -->
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            Username
+                        </label>
+
+
+                        <div class="input-prefix-wrapper">
+
+                            <span class="input-prefix">
+                                @
+                            </span>
+
+
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="yourusername"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+
+                        <small
+                            class="form-error"
+                            id="usernameError"
+                        ></small>
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email
+                        </label>
+
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+
+                        <small
+                            class="form-error"
+                            id="emailError"
+                        ></small>
+
+                    </div>
+
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="password"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+
+                        <small class="password-hint">
+                            Use at least 8 characters.
+                        </small>
+
+
+                        <small
+                            class="form-error"
+                            id="passwordError"
+                        ></small>
+
+                    </div>
+
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">
+                            Confirm password
+                        </label>
+
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Repeat your password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="confirmPassword"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+
+                        <small
+                            class="form-error"
+                            id="confirmPasswordError"
+                        ></small>
+
+                    </div>
+
+
+
+                    <!-- TERMS -->
+
+                    <label class="checkbox-row">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            required
+                        >
+
+                        <span class="custom-checkbox"></span>
+
+                        <span>
+                            I agree to the Terms and Privacy Policy.
+                        </span>
+
+                    </label>
+
+
+                    <small
+                        class="form-error"
+                        id="termsError"
+                    ></small>
+
+
+
+                    <!-- SUBMIT -->
+
+                    <button
+                        type="submit"
+                        class="auth-submit"
+                        id="signupButton"
+                    >
+
+                        <span class="button-text">
+                            Create my account
+                        </span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+
+                </form>
+
+
+
+                <p class="auth-switch">
+
+                    Already have an account?
+
+                    <a href="login.html">
+                        Log in
+                    </a>
+
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+
+
+</body>
+
+</html>
