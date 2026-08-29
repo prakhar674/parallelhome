@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Memories — Parallel</title>
+
+    <link
+        rel="stylesheet"
+        href="css/memories.css"
+    >
+
+</head>
+
+
+<body class="memories-body">
+
+
+    <!-- =====================================================
+         PAGE
+    ====================================================== -->
+
+    <main class="memories-page">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
+        <header class="memories-header">
+
+            <a
+                href="home.html"
+                class="parallel-logo"
+            >
+
+                <div class="logo-mark">
+                    P
+                </div>
+
+                <span class="logo-name">
+                    Parallel
+                </span>
+
+            </a>
+
+
+            <div class="memories-heading">
+
+                <span class="section-label">
+                    YOUR COLLECTION
+                </span>
+
+                <h1>
+                    Memories
+                </h1>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    class="header-button"
+                    id="downloadAllButton"
+                    type="button"
+                    title="Download all memories"
+                >
+
+                    ⇩
+
+                    <span>
+                        Download all
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="profile-button"
+                    id="profileButton"
+                    type="button"
+                    title="Profile"
+                >
+                    P
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section class="memories-hero">
+
+            <div class="hero-copy">
+
+                <span class="section-label">
+                    LITTLE MOMENTS
+                </span>
+
+                <h2>
+                    Keep the moments<br>
+                    that happened <em>in parallel.</em>
+                </h2>
+
+                <p>
+                    Every snap you capture together becomes
+                    a small memory waiting here for you.
+                </p>
+
+            </div>
+
+
+            <div class="memory-stats">
+
+                <div class="stat-card">
+
+                    <span
+                        class="stat-number"
+                        id="memoryCount"
+                    >
+                        0
+                    </span>
+
+                    <span class="stat-label">
+                        Memories
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span
+                        class="stat-number"
+                        id="cinemaMemoryCount"
+                    >
+                        0
+                    </span>
+
+                    <span class="stat-label">
+                        Cinema snaps
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span
+                        class="stat-number"
+                        id="roomMemoryCount"
+                    >
+                        0
+                    </span>
+
+                    <span class="stat-label">
+                        Room snaps
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FILTERS
+        ================================================== -->
+
+        <section class="memories-toolbar">
+
+            <div class="memory-tabs">
+
+                <button
+                    class="memory-tab active"
+                    type="button"
+                    data-filter="all"
+                >
+                    All
+                </button>
+
+                <button
+                    class="memory-tab"
+                    type="button"
+                    data-filter="cinema"
+                >
+                    Cinema
+                </button>
+
+                <button
+                    class="memory-tab"
+                    type="button"
+                    data-filter="room"
+                >
+                    Rooms
+                </button>
+
+            </div>
+
+
+            <div class="toolbar-actions">
+
+                <button
+                    class="toolbar-button"
+                    id="clearMemoriesButton"
+                    type="button"
+                >
+                    🗑
+                    <span>
+                        Clear all
+                    </span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             MEMORY GRID
+        ================================================== -->
+
+        <section
+            class="memory-grid"
+            id="memoryGrid"
+        >
+
+
+            <!-- Memory cards are generated by memories.js -->
+
+
+            <div class="memories-empty" id="memoriesEmpty">
+
+                <div class="empty-memory-icon">
+                    ✦
+                </div>
+
+                <h3>
+                    Nothing here yet
+                </h3>
+
+                <p>
+                    Take a Snap in a room or during a cinema
+                    night and your memories will appear here.
+                </p>
+
+                <a
+                    href="home.html"
+                    class="go-home-button"
+                >
+                    Go to Parallel
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             BOTTOM NAVIGATION
+        ================================================== -->
+
+        <nav class="feature-dock">
+
+            <a
+                href="home.html"
+                class="dock-item"
+            >
+
+                <span class="dock-icon">
+                    ⌂
+                </span>
+
+                <span>
+                    Home
+                </span>
+
+            </a>
+
+
+            <a
+                href="cinema.html"
+                class="dock-item"
+            >
+
+                <span class="dock-icon">
+                    ◉
+                </span>
+
+                <span>
+                    Cinema
+                </span>
+
+            </a>
+
+
+            <a
+                href="memories.html"
+                class="dock-item active"
+            >
+
+                <span class="dock-icon">
+                    ✦
+                </span>
+
+                <span>
+                    Memories
+                </span>
+
+            </a>
+
+
+            <button
+                class="dock-item"
+                id="moreButton"
+                type="button"
+            >
+
+                <span class="dock-icon">
+                    ⋯
+                </span>
+
+                <span>
+                    More
+                </span>
+
+            </button>
+
+        </nav>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         MEMORY PREVIEW MODAL
+    ====================================================== -->
+
+    <div
+        class="memory-modal"
+        id="memoryModal"
+    >
+
+        <div
+            class="modal-backdrop"
+            id="memoryModalBackdrop"
+        ></div>
+
+
+        <div class="memory-modal-content">
+
+            <button
+                class="modal-close"
+                id="closeMemoryModal"
+                type="button"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+
+            <div class="modal-image-area">
+
+                <img
+                    id="modalMemoryImage"
+                    src=""
+                    alt="Memory preview"
+                >
+
+            </div>
+
+
+            <div class="modal-details">
+
+                <div>
+
+                    <span
+                        class="memory-type-label"
+                        id="modalMemoryType"
+                    >
+                        MEMORY
+                    </span>
+
+                    <h2
+                        id="modalMemoryTitle"
+                    >
+                        A Parallel memory
+                    </h2>
+
+                    <p
+                        id="modalMemoryDate"
+                    >
+                        —
+                    </p>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        class="modal-action"
+                        id="downloadMemoryButton"
+                        type="button"
+                    >
+                        ⇩
+                        Download
+                    </button>
+
+
+                    <button
+                        class="modal-delete"
+                        id="deleteMemoryButton"
+                        type="button"
+                    >
+                        🗑
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         CLEAR ALL MODAL
+    ====================================================== -->
+
+    <div
+        class="clear-modal"
+        id="clearModal"
+    >
+
+        <div
+            class="modal-backdrop"
+            id="clearModalBackdrop"
+        ></div>
+
+
+        <div class="clear-modal-card">
+
+            <div class="clear-icon">
+                ✦
+            </div>
+
+            <span class="section-label">
+                ARE YOU SURE?
+            </span>
+
+            <h2>
+                Clear your memories?
+            </h2>
+
+            <p>
+                This will remove all the memories saved
+                on this device.
+            </p>
+
+
+            <div class="clear-actions">
+
+                <button
+                    class="cancel-clear"
+                    id="cancelClearButton"
+                    type="button"
+                >
+                    Keep them
+                </button>
+
+
+                <button
+                    class="confirm-clear"
+                    id="confirmClearButton"
+                    type="button"
+                >
+                    Clear all
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MORE MENU
+    ====================================================== -->
+
+    <div
+        class="more-menu"
+        id="moreMenu"
+    >
+
+        <a href="profile.html">
+            ◌
+            Profile
+        </a>
+
+        <a href="dashboard.html">
+            ▦
+            Dashboard
+        </a>
+
+        <a href="home.html">
+            ⌂
+            Back to home
+        </a>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="js/memories.js"></script>
+
+</body>
+
+</html>

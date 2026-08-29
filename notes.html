@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Notes — Parallel</title>
+
+    <link
+        rel="stylesheet"
+        href="css/note.css"
+    >
+</head>
+
+
+<body class="note-body">
+
+    <!-- ================= PAGE ================= -->
+
+    <main class="note-page">
+
+
+        <!-- ================= HEADER ================= -->
+
+        <header class="note-header">
+
+            <a
+                href="home.html"
+                class="parallel-logo"
+            >
+
+                <div class="logo-mark">
+                    P
+                </div>
+
+                <span class="logo-name">
+                    Parallel
+                </span>
+
+            </a>
+
+
+            <div class="note-room-info">
+
+                <span class="status-dot"></span>
+
+                <span class="note-room-label">
+                    SHARED SPACE
+                </span>
+
+                <strong id="roomCode">
+                    ROOM ----
+                </strong>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <span
+                    class="save-status"
+                    id="saveStatus"
+                >
+                    Saved
+                </span>
+
+
+                <button
+                    class="header-button"
+                    id="backButton"
+                    type="button"
+                >
+                    ← Back
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ================= MAIN ================= -->
+
+        <section class="note-layout">
+
+
+            <!-- ================= SIDEBAR ================= -->
+
+            <aside class="notes-sidebar">
+
+                <div class="sidebar-top">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            YOUR SPACE
+                        </span>
+
+                        <h1>
+                            Notes
+                        </h1>
+
+                    </div>
+
+
+                    <button
+                        class="new-note-button"
+                        id="newNoteButton"
+                        type="button"
+                    >
+                        ＋ New
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="search-box">
+
+                    <span>
+                        ⌕
+                    </span>
+
+                    <input
+                        type="text"
+                        id="searchNotes"
+                        placeholder="Search notes..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <!-- NOTES LIST -->
+
+                <div
+                    class="notes-list"
+                    id="notesList"
+                >
+
+                    <!-- Notes added with JavaScript -->
+
+                </div>
+
+
+                <div class="sidebar-bottom">
+
+                    <span id="notesCount">
+                        0 notes
+                    </span>
+
+                </div>
+
+            </aside>
+
+
+
+            <!-- ================= EDITOR ================= -->
+
+            <section class="editor-section">
+
+
+                <!-- EDITOR HEADER -->
+
+                <div class="editor-header">
+
+                    <div class="editor-meta">
+
+                        <span class="editor-label">
+                            CURRENT NOTE
+                        </span>
+
+                        <span
+                            class="last-edited"
+                            id="lastEdited"
+                        >
+                            Not edited yet
+                        </span>
+
+                    </div>
+
+
+                    <div class="editor-actions">
+
+                        <button
+                            class="editor-action"
+                            id="pinNoteButton"
+                            type="button"
+                            title="Pin note"
+                        >
+                            ♡
+                        </button>
+
+
+                        <button
+                            class="editor-action"
+                            id="deleteNoteButton"
+                            type="button"
+                            title="Delete note"
+                        >
+                            🗑
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- EDITOR -->
+
+                <div class="editor-card">
+
+                    <input
+                        type="text"
+                        id="noteTitle"
+                        class="note-title-input"
+                        placeholder="Untitled note"
+                        maxlength="100"
+                        autocomplete="off"
+                    >
+
+
+                    <textarea
+                        id="noteContent"
+                        class="note-content-input"
+                        placeholder="Start writing something..."
+                        maxlength="10000"
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- EDITOR FOOTER -->
+
+                <div class="editor-footer">
+
+                    <span id="wordCount">
+                        0 words
+                    </span>
+
+
+                    <span class="autosave-text">
+                        ✦ Autosaves on this device
+                    </span>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= INFO PANEL ================= -->
+
+            <aside class="note-info-panel">
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        ✦
+                    </div>
+
+                    <span class="eyebrow">
+                        TOGETHER SPACE
+                    </span>
+
+                    <h2>
+                        Leave a little thought.
+                    </h2>
+
+                    <p>
+                        Write ideas, movie plans,
+                        memories, random thoughts or
+                        anything you want to keep here.
+                    </p>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <div class="quick-card">
+
+                    <span class="quick-title">
+                        QUICK START
+                    </span>
+
+
+                    <button
+                        class="quick-note"
+                        type="button"
+                        data-template="Movie night 🍿
+
+What should we watch?
+- 
+- 
+- "
+                    >
+                        🍿 Movie night
+                    </button>
+
+
+                    <button
+                        class="quick-note"
+                        type="button"
+                        data-template="Things to do ✦
+
+1. 
+2. 
+3. "
+                    >
+                        ✦ Things to do
+                    </button>
+
+
+                    <button
+                        class="quick-note"
+                        type="button"
+                        data-template="Random thoughts ☁
+
+"
+                    >
+                        ☁ Random thoughts
+                    </button>
+
+                </div>
+
+
+                <!-- NOTE DETAILS -->
+
+                <div class="details-card">
+
+                    <span class="quick-title">
+                        NOTE DETAILS
+                    </span>
+
+
+                    <div class="detail-row">
+
+                        <span>
+                            Created
+                        </span>
+
+                        <strong id="createdDate">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-row">
+
+                        <span>
+                            Updated
+                        </span>
+
+                        <strong id="updatedDate">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+        </section>
+
+
+        <!-- ================= MOBILE ADD BUTTON ================= -->
+
+        <button
+            class="mobile-new-note"
+            id="mobileNewNoteButton"
+            type="button"
+        >
+            ＋
+        </button>
+
+
+        <!-- ================= DELETE MODAL ================= -->
+
+        <div
+            class="delete-modal"
+            id="deleteModal"
+        >
+
+            <div
+                class="modal-backdrop"
+                id="deleteModalBackdrop"
+            ></div>
+
+
+            <div class="delete-modal-card">
+
+                <div class="delete-icon">
+                    🗑
+                </div>
+
+
+                <span class="eyebrow">
+                    DELETE NOTE
+                </span>
+
+
+                <h2>
+                    Delete this note?
+                </h2>
+
+
+                <p>
+                    This note will be removed
+                    from this device.
+                </p>
+
+
+                <div class="delete-actions">
+
+                    <button
+                        class="cancel-delete"
+                        id="cancelDeleteButton"
+                        type="button"
+                    >
+                        Keep it
+                    </button>
+
+
+                    <button
+                        class="confirm-delete"
+                        id="confirmDeleteButton"
+                        type="button"
+                    >
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+    <script src="js/note.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#263238"
+    >
+
+    <title>Gallery — Parallel</title>
+
+    <link
+        rel="stylesheet"
+        href="css/gallery.css"
+    >
+</head>
+
+
+<body class="gallery-body">
+
+
+    <!-- =====================================================
+         PAGE
+    ====================================================== -->
+
+    <main class="gallery-page">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
+        <header class="gallery-header">
+
+            <a
+                href="home.html"
+                class="parallel-logo"
+            >
+
+                <div class="logo-mark">
+                    P
+                </div>
+
+                <span class="logo-name">
+                    Parallel
+                </span>
+
+            </a>
+
+
+            <div class="gallery-title-area">
+
+                <span class="eyebrow">
+                    YOUR SPACE
+                </span>
+
+                <h1>
+                    Little things worth keeping.
+                </h1>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    class="back-button"
+                    id="backButton"
+                    type="button"
+                >
+                    ← Back home
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             HERO / STATS
+        ================================================== -->
+
+        <section class="gallery-hero">
+
+
+            <div class="hero-copy">
+
+                <span class="eyebrow">
+                    PARALLEL ARCHIVE
+                </span>
+
+                <h2>
+                    Your memories,
+                    <em>collected quietly.</em>
+                </h2>
+
+                <p>
+                    Snaps, shared sketches and the little
+                    things you decided were worth saving.
+                </p>
+
+            </div>
+
+
+            <div class="gallery-stats">
+
+                <div class="stat-card">
+
+                    <strong
+                        id="totalItems"
+                    >
+                        0
+                    </strong>
+
+                    <span>
+                        Total
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <strong
+                        id="snapItems"
+                    >
+                        0
+                    </strong>
+
+                    <span>
+                        Snaps
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <strong
+                        id="canvasItems"
+                    >
+                        0
+                    </strong>
+
+                    <span>
+                        Canvas
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             TOOLBAR
+        ================================================== -->
+
+        <section class="gallery-toolbar">
+
+
+            <div
+                class="gallery-filters"
+                id="galleryFilters"
+            >
+
+                <button
+                    class="filter-button active"
+                    type="button"
+                    data-filter="all"
+                >
+                    All
+                </button>
+
+
+                <button
+                    class="filter-button"
+                    type="button"
+                    data-filter="snap"
+                >
+                    Snaps
+                </button>
+
+
+                <button
+                    class="filter-button"
+                    type="button"
+                    data-filter="canvas"
+                >
+                    Canvas
+                </button>
+
+            </div>
+
+
+            <div class="gallery-tools">
+
+                <label
+                    class="search-box"
+                    for="gallerySearch"
+                >
+
+                    <span>
+                        ⌕
+                    </span>
+
+                    <input
+                        id="gallerySearch"
+                        type="search"
+                        placeholder="Search memories"
+                        autocomplete="off"
+                    >
+
+                </label>
+
+
+                <select
+                    class="sort-select"
+                    id="gallerySort"
+                    aria-label="Sort gallery"
+                >
+
+                    <option value="newest">
+                        Newest
+                    </option>
+
+                    <option value="oldest">
+                        Oldest
+                    </option>
+
+                    <option value="name">
+                        Name
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             GALLERY
+        ================================================== -->
+
+        <section
+            class="memory-grid"
+            id="memoryGrid"
+        >
+
+            <!-- Rendered by gallery.js -->
+
+        </section>
+
+
+
+        <!-- =================================================
+             EMPTY STATE
+        ================================================== -->
+
+        <section
+            class="gallery-empty"
+            id="galleryEmpty"
+        >
+
+            <div class="empty-symbol">
+                ✦
+            </div>
+
+            <span class="eyebrow">
+                NOTHING SAVED YET
+            </span>
+
+            <h2>
+                Start making something.
+            </h2>
+
+            <p>
+                Take a snap, draw on the shared canvas,
+                or save something you don't want to lose.
+            </p>
+
+            <a
+                href="home.html"
+                class="empty-action"
+            >
+                Go to your space →
+            </a>
+
+        </section>
+
+
+
+        <!-- =================================================
+             LOAD MORE
+        ================================================== -->
+
+        <div
+            class="load-more-wrap"
+            id="loadMoreWrap"
+        >
+
+            <button
+                class="load-more-button"
+                id="loadMoreButton"
+                type="button"
+            >
+                Load more
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer class="gallery-footer">
+
+            <span>
+                PARALLEL
+            </span>
+
+            <span>
+                Keep the good parts.
+            </span>
+
+        </footer>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         PREVIEW MODAL
+    ====================================================== -->
+
+    <div
+        class="preview-modal"
+        id="previewModal"
+        aria-hidden="true"
+    >
+
+        <div
+            class="preview-backdrop"
+            id="previewBackdrop"
+        ></div>
+
+
+        <div
+            class="preview-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="previewTitle"
+        >
+
+            <button
+                class="preview-close"
+                id="previewClose"
+                type="button"
+                aria-label="Close preview"
+            >
+                ×
+            </button>
+
+
+            <div
+                class="preview-visual"
+                id="previewVisual"
+            >
+
+                <!-- Dynamic image/canvas preview -->
+
+            </div>
+
+
+            <div class="preview-details">
+
+                <div class="preview-heading">
+
+                    <div>
+
+                        <span
+                            class="preview-type"
+                            id="previewType"
+                        >
+                            MEMORY
+                        </span>
+
+                        <h2
+                            id="previewTitle"
+                        >
+                            Untitled memory
+                        </h2>
+
+                    </div>
+
+
+                    <span
+                        class="preview-date"
+                        id="previewDate"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+
+                <p
+                    class="preview-description"
+                    id="previewDescription"
+                >
+                    A little moment saved in Parallel.
+                </p>
+
+
+                <div class="preview-actions">
+
+                    <button
+                        class="preview-download"
+                        id="previewDownload"
+                        type="button"
+                    >
+                        ↓ Download
+                    </button>
+
+
+                    <button
+                        class="preview-delete"
+                        id="previewDelete"
+                        type="button"
+                    >
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         DELETE MODAL
+    ====================================================== -->
+
+    <div
+        class="delete-modal"
+        id="deleteModal"
+        aria-hidden="true"
+    >
+
+        <div
+            class="delete-backdrop"
+            id="deleteBackdrop"
+        ></div>
+
+
+        <div
+            class="delete-card"
+            role="dialog"
+            aria-modal="true"
+        >
+
+            <div class="delete-symbol">
+                ×
+            </div>
+
+            <span class="eyebrow">
+                REMOVE MEMORY
+            </span>
+
+            <h2>
+                Delete this one?
+            </h2>
+
+            <p>
+                This memory will be removed from your
+                Parallel archive.
+            </p>
+
+            <div class="delete-actions">
+
+                <button
+                    class="cancel-delete"
+                    id="cancelDelete"
+                    type="button"
+                >
+                    Keep it
+                </button>
+
+
+                <button
+                    class="confirm-delete"
+                    id="confirmDelete"
+                    type="button"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TOAST
+    ====================================================== -->
+
+    <div
+        class="gallery-toast"
+        id="galleryToast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <script src="js/gallery.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Log in to your Parallel space."
+    >
+
+    <title>Log in — Parallel</title>
+
+    <!-- Shared Styles -->
+    <link
+        rel="stylesheet"
+        href="css/global.css"
+    >
+
+    <!-- Authentication Styles -->
+    <link
+        rel="stylesheet"
+        href="css/auth.css"
+    >
+
+</head>
+
+
+<body class="auth-body">
+
+
+    <main class="auth-page">
+
+
+        <!-- =========================================
+             LEFT VISUAL
+        ========================================== -->
+
+        <section class="auth-visual">
+
+
+            <a
+                href="index.html"
+                class="auth-brand"
+                aria-label="Back to Parallel home"
+            >
+
+                <span class="brand-symbol">
+                    P
+                </span>
+
+                <span class="brand-name">
+                    Parallel
+                </span>
+
+            </a>
+
+
+            <div class="auth-visual-content">
+
+
+                <p class="auth-eyebrow">
+                    WELCOME BACK
+                </p>
+
+
+                <h1>
+                    Your little world
+                    <span>is waiting.</span>
+                </h1>
+
+
+                <p>
+                    Step back into your shared space,
+                    catch up on everything, and continue
+                    right where you left off.
+                </p>
+
+
+                <!-- MINI WORLD -->
+
+                <div class="auth-mini-world">
+
+
+                    <div class="mini-sun"></div>
+
+
+                    <span class="mini-star star-a">
+                        ✦
+                    </span>
+
+                    <span class="mini-star star-b">
+                        ✧
+                    </span>
+
+                    <span class="mini-star star-c">
+                        ✦
+                    </span>
+
+
+                    <div class="mini-house">
+
+                        <div class="house-roof"></div>
+
+                        <div class="house-body">
+
+                            <span class="house-window"></span>
+
+                            <span class="house-window"></span>
+
+                            <span class="house-door"></span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mini-person mini-person-one">
+                        <span></span>
+                    </div>
+
+
+                    <div class="mini-person mini-person-two">
+                        <span></span>
+                    </div>
+
+
+                    <div class="mini-ground"></div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <p class="auth-visual-footer">
+                Your shared space is just one login away.
+            </p>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             RIGHT LOGIN PANEL
+        ========================================== -->
+
+        <section class="auth-panel">
+
+
+            <div class="auth-form-wrapper">
+
+
+                <!-- MOBILE BRAND -->
+
+                <div class="auth-mobile-brand">
+
+                    <a
+                        href="index.html"
+                        class="auth-brand"
+                    >
+
+                        <span class="brand-symbol">
+                            P
+                        </span>
+
+                        <span class="brand-name">
+                            Parallel
+                        </span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- HEADING -->
+
+                <div class="auth-heading">
+
+
+                    <p class="form-label">
+                        LOG IN
+                    </p>
+
+
+                    <h2>
+                        Welcome back.
+                    </h2>
+
+
+                    <p>
+                        Log in and return to your Parallel.
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- =====================================
+                     LOGIN FORM
+                ====================================== -->
+
+                <form
+                    id="loginForm"
+                    class="auth-form"
+                    novalidate
+                >
+
+
+                    <!-- EMAIL OR USERNAME -->
+
+                    <div class="form-group">
+
+
+                        <label for="loginIdentity">
+                            Email or username
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="loginIdentity"
+                            name="loginIdentity"
+                            placeholder="you@example.com or @username"
+                            autocomplete="username"
+                            required
+                        >
+
+
+                        <small
+                            class="form-error"
+                            id="loginIdentityError"
+                        ></small>
+
+
+                    </div>
+
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+
+                        <div class="login-password-label">
+
+                            <label for="loginPassword">
+                                Password
+                            </label>
+
+                            <a
+                                href="#"
+                                id="forgotPassword"
+                                class="forgot-password"
+                            >
+                                Forgot password?
+                            </a>
+
+                        </div>
+
+
+                        <div class="password-wrapper">
+
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="loginPassword"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+
+
+                        </div>
+
+
+                        <small
+                            class="form-error"
+                            id="loginPasswordError"
+                        ></small>
+
+
+                    </div>
+
+
+
+                    <!-- REMEMBER ME -->
+
+                    <label class="checkbox-row login-remember">
+
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe"
+                        >
+
+
+                        <span class="custom-checkbox"></span>
+
+
+                        <span>
+                            Keep me logged in
+                        </span>
+
+
+                    </label>
+
+
+
+                    <!-- GENERAL ERROR -->
+
+                    <small
+                        class="form-error auth-general-error"
+                        id="loginGeneralError"
+                    ></small>
+
+
+
+                    <!-- SUBMIT -->
+
+                    <button
+                        type="submit"
+                        class="auth-submit"
+                        id="loginButton"
+                    >
+
+
+                        <span class="button-text">
+                            Enter Parallel
+                        </span>
+
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+
+
+                    </button>
+
+
+                </form>
+
+
+
+                <!-- SIGNUP LINK -->
+
+                <p class="auth-switch">
+
+
+                    New here?
+
+                    <a href="signup.html">
+                        Create an account
+                    </a>
+
+
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- Scripts -->
+
+    <script src="js/config.js"></script>
+
+    <script src="js/auth.js"></script>
+
+
+</body>
+
+</html>

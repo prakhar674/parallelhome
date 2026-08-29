@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Parallel — Your shared space.">
+
+    <title>Parallel — Home</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/home.css">
+
+</head>
+
+
+<body class="home-body">
+
+
+    <!-- MAIN APP -->
+    <main class="parallel-room">
+
+
+        <!-- =========================================
+             HEADER
+        ========================================== -->
+
+        <header class="room-header">
+
+            <a href="dashboard.html" class="parallel-logo">
+
+                <span class="logo-mark">P</span>
+
+                <span class="logo-name">
+                    Parallel
+                </span>
+
+            </a>
+
+
+            <div class="room-title">
+
+                <span class="room-label">
+                    OUR SHARED SPACE
+                </span>
+
+                <h1 id="spaceName">
+                    Our Little Place
+                </h1>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    class="header-button"
+                    id="windowToggle"
+                    title="Open or close window"
+                >
+                    🪟
+                </button>
+
+
+                <button
+                    type="button"
+                    class="profile-button"
+                    id="profileButton"
+                    title="Profile"
+                >
+                    P
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================================
+             MAIN ROOM
+        ========================================== -->
+
+        <section class="room-layout">
+
+
+            <!-- =====================================
+                 VIDEO / CALL AREA
+            ====================================== -->
+
+            <section class="video-room">
+
+
+                <div class="room-intro">
+
+                    <div>
+
+                        <span class="section-label">
+                            LIVE TOGETHER
+                        </span>
+
+                        <h2>
+                            You're both here.
+                        </h2>
+
+                    </div>
+
+
+                    <div
+                        class="connection-status"
+                        id="connectionStatus"
+                    >
+
+                        <span
+                            class="status-dot"
+                            id="statusDot"
+                        ></span>
+
+                        <span id="connectionText">
+                            Connecting...
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- VIDEO SCREENS -->
+
+                <div class="video-grid">
+
+
+                    <!-- YOUR CAMERA -->
+
+                    <article class="video-card your-video">
+
+
+                        <div class="video-top">
+
+                            <span class="video-person-label">
+                                YOU
+                            </span>
+
+                            <span
+                                class="media-status"
+                                id="yourMediaStatus"
+                            >
+                                ●
+                            </span>
+
+                        </div>
+
+
+                        <video
+                            id="localVideo"
+                            autoplay
+                            playsinline
+                            muted
+                        ></video>
+
+
+                        <div
+                            class="video-placeholder"
+                            id="localPlaceholder"
+                        >
+
+                            <div
+                                class="video-avatar"
+                                id="localAvatar"
+                            >
+                                P
+                            </div>
+
+                            <p>
+                                Camera is off
+                            </p>
+
+                        </div>
+
+
+                        <div class="video-name">
+
+                            <span id="yourName">
+                                You
+                            </span>
+
+                        </div>
+
+
+                    </article>
+
+
+
+                    <!-- FRIEND CAMERA -->
+
+                    <article class="video-card friend-video">
+
+
+                        <div class="video-top">
+
+                            <span class="video-person-label">
+                                FRIEND
+                            </span>
+
+                            <span
+                                class="media-status offline"
+                                id="friendMediaStatus"
+                            >
+                                ●
+                            </span>
+
+                        </div>
+
+
+                        <video
+                            id="remoteVideo"
+                            autoplay
+                            playsinline
+                        ></video>
+
+
+                        <div
+                            class="video-placeholder"
+                            id="remotePlaceholder"
+                        >
+
+                            <div
+                                class="video-avatar partner"
+                                id="partnerAvatar"
+                            >
+                                ?
+                            </div>
+
+                            <p id="partnerCameraText">
+                                Waiting for your friend
+                            </p>
+
+                        </div>
+
+
+                        <div class="video-name">
+
+                            <span id="partnerName">
+                                Your friend
+                            </span>
+
+                        </div>
+
+
+                    </article>
+
+
+                </div>
+
+
+
+                <!-- =================================
+                     CALL CONTROLS + SNAP
+                ================================== -->
+
+                <div class="call-controls">
+
+
+                    <!-- MIC -->
+
+                    <button
+                        type="button"
+                        class="call-control"
+                        id="micButton"
+                        title="Mute microphone"
+                    >
+
+                        <span class="control-icon">
+                            🎙
+                        </span>
+
+                        <span class="control-text">
+                            Mic
+                        </span>
+
+                    </button>
+
+
+
+                    <!-- CAMERA -->
+
+                    <button
+                        type="button"
+                        class="call-control"
+                        id="cameraButton"
+                        title="Turn camera off"
+                    >
+
+                        <span class="control-icon">
+                            📹
+                        </span>
+
+                        <span class="control-text">
+                            Camera
+                        </span>
+
+                    </button>
+
+
+
+                    <!-- SNAP -->
+
+                    <button
+                        type="button"
+                        class="call-control snap-control"
+                        id="snapButton"
+                        title="Capture a shared memory"
+                    >
+
+                        <span class="control-icon">
+                            📸
+                        </span>
+
+                        <span class="control-text">
+                            Snap
+                        </span>
+
+                    </button>
+
+
+
+                    <!-- FULLSCREEN -->
+
+                    <button
+                        type="button"
+                        class="call-control"
+                        id="fullscreenButton"
+                        title="Fullscreen"
+                    >
+
+                        <span class="control-icon">
+                            ⛶
+                        </span>
+
+                        <span class="control-text">
+                            Fullscreen
+                        </span>
+
+                    </button>
+
+
+
+                    <!-- LEAVE -->
+
+                    <button
+                        type="button"
+                        class="call-control leave-control"
+                        id="leaveButton"
+                        title="Leave space"
+                    >
+
+                        <span class="control-icon">
+                            📞
+                        </span>
+
+                        <span class="control-text">
+                            Leave
+                        </span>
+
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- =================================
+                     SNAP MEMORY SECTION
+                ================================== -->
+
+                <section class="snap-memory-section">
+
+
+                    <div class="snap-memory-info">
+
+                        <span class="section-label">
+                            SNAP A MEMORY
+                        </span>
+
+                        <h3>
+                            Capture this moment.
+                        </h3>
+
+                        <p>
+                            Take a picture together and save
+                            it to your shared memories.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="big-snap-button"
+                        id="bigSnapButton"
+                    >
+
+                        <span class="snap-icon">
+                            📸
+                        </span>
+
+                        <span>
+                            SNAP!
+                        </span>
+
+                    </button>
+
+
+                </section>
+
+
+            </section>
+
+
+
+            <!-- =====================================
+                 RIGHT SIDE
+            ====================================== -->
+
+            <aside class="room-side">
+
+
+                <!-- =================================
+                     OUTSIDE WINDOW
+                ================================== -->
+
+                <section
+                    class="outside-window"
+                    id="outsideWindow"
+                >
+
+
+                    <div class="window-header">
+
+                        <div>
+
+                            <span class="section-label">
+                                OUTSIDE
+                            </span>
+
+                            <h3>
+                                Outside
+                            </h3>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="window-button"
+                            id="windowToggleInside"
+                        >
+                            Close
+                        </button>
+
+
+                    </div>
+
+
+
+                    <div class="window-scene">
+
+
+                        <div class="sky"></div>
+
+
+                        <div class="sun-or-moon">
+                            ☀
+                        </div>
+
+
+                        <span class="scene-cloud cloud-one">
+                            ☁
+                        </span>
+
+
+                        <span class="scene-cloud cloud-two">
+                            ☁
+                        </span>
+
+
+                        <div class="far-hills"></div>
+
+                        <div class="near-hills"></div>
+
+
+                        <div class="window-frame">
+
+                            <div
+                                class="window-pane pane-left"
+                            ></div>
+
+                            <div
+                                class="window-pane pane-right"
+                            ></div>
+
+                        </div>
+
+
+                        <div
+                            class="window-curtain curtain-left"
+                        ></div>
+
+                        <div
+                            class="window-curtain curtain-right"
+                        ></div>
+
+
+                        <div class="window-closed-message">
+
+                            <span>
+                                ✦
+                            </span>
+
+                            <p>
+                                Window closed
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- =================================
+                     CHAT
+                ================================== -->
+
+                <section class="chat-box">
+
+
+                    <div class="chat-header">
+
+
+                        <div>
+
+                            <span class="section-label">
+                                CHAT
+                            </span>
+
+                            <h3>
+                                Talk here too
+                            </h3>
+
+                        </div>
+
+
+                        <div
+                            class="chat-online"
+                            id="chatOnlineStatus"
+                        >
+
+                            <span></span>
+
+                            <small>
+                                Offline
+                            </small>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- MESSAGES -->
+
+                    <div
+                        class="messages"
+                        id="messages"
+                    >
+
+
+                        <div class="chat-empty">
+
+                            <div>
+                                ✦
+                            </div>
+
+                            <p>
+                                Say hello to your person.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- CHAT INPUT -->
+
+                    <form
+                        class="chat-input-area"
+                        id="chatForm"
+                    >
+
+
+                        <input
+                            type="text"
+                            id="chatInput"
+                            placeholder="Type something..."
+                            autocomplete="off"
+                            maxlength="500"
+                        >
+
+
+                        <button
+                            type="submit"
+                            id="sendButton"
+                            aria-label="Send message"
+                        >
+                            ↑
+                        </button>
+
+
+                    </form>
+
+
+                </section>
+
+
+            </aside>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             BOTTOM NAVIGATION
+        ========================================== -->
+
+        <nav class="feature-dock">
+
+
+            <a
+                href="home.html"
+                class="dock-item active"
+            >
+
+                <span class="dock-icon">
+                    ⌂
+                </span>
+
+                <span>
+                    Home
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="cinema.html"
+                class="dock-item"
+            >
+
+                <span class="dock-icon">
+                    🎬
+                </span>
+
+                <span>
+                    Cinema
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="memories.html"
+                class="dock-item"
+            >
+
+                <span class="dock-icon">
+                    📸
+                </span>
+
+                <span>
+                    Memories
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="notes.html"
+                class="dock-item"
+            >
+
+                <span class="dock-icon">
+                    📝
+                </span>
+
+                <span>
+                    Notes
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="canvas.html"
+                class="dock-item"
+            >
+
+                <span class="dock-icon">
+                    🎨
+                </span>
+
+                <span>
+                    Canvas
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="plant.html"
+                class="dock-item"
+            >
+
+                <span class="dock-icon">
+                    🪴
+                </span>
+
+                <span>
+                    Plant
+                </span>
+
+            </a>
+
+
+
+            <button
+                type="button"
+                class="dock-item more-button"
+                id="moreButton"
+            >
+
+                <span class="dock-icon">
+                    •••
+                </span>
+
+                <span>
+                    More
+                </span>
+
+            </button>
+
+
+        </nav>
+
+
+
+        <!-- =========================================
+             MORE MENU
+        ========================================== -->
+
+        <div
+            class="more-menu"
+            id="moreMenu"
+        >
+
+
+            <a href="surprises.html">
+
+                <span>🎁</span>
+
+                Surprises
+
+            </a>
+
+
+            <a href="radio.html">
+
+                <span>📻</span>
+
+                Radio
+
+            </a>
+
+
+            <a href="tv.html">
+
+                <span>📺</span>
+
+                TV
+
+            </a>
+
+
+            <a href="outside.html">
+
+                <span>🌌</span>
+
+                Outside
+
+            </a>
+
+
+            <a href="settings.html">
+
+                <span>⚙️</span>
+
+                Settings
+
+            </a>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         SNAP FLASH EFFECT
+    ========================================== -->
+
+    <div
+        class="snap-flash"
+        id="snapFlash"
+    ></div>
+
+
+
+    <!-- =========================================
+         LEAVE MODAL
+    ========================================== -->
+
+    <div
+        class="leave-modal"
+        id="leaveModal"
+    >
+
+
+        <div
+            class="modal-backdrop"
+            id="leaveBackdrop"
+        ></div>
+
+
+        <div class="leave-modal-card">
+
+
+            <span class="section-label">
+                LEAVE PARALLEL
+            </span>
+
+
+            <h2>
+                Leaving already?
+            </h2>
+
+
+            <p>
+                Your shared space will still be here
+                when you come back.
+            </p>
+
+
+            <div class="leave-actions">
+
+
+                <button
+                    type="button"
+                    class="cancel-leave"
+                    id="cancelLeave"
+                >
+                    Stay
+                </button>
+
+
+                <button
+                    type="button"
+                    class="confirm-leave"
+                    id="confirmLeave"
+                >
+                    Leave
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script src="js/config.js"></script>
+
+    <script src="js/home.js"></script>
+
+
+</body>
+
+</html>

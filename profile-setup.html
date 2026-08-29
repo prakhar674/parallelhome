@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Set up your Parallel profile."
+    >
+
+    <title>Set up your profile — Parallel</title>
+
+    <link
+        rel="stylesheet"
+        href="css/global.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/profile.css"
+    >
+
+</head>
+
+
+<body class="profile-body">
+
+
+    <main class="profile-page">
+
+
+        <!-- TOP BAR -->
+
+        <header class="profile-header">
+
+            <a
+                href="index.html"
+                class="profile-brand"
+            >
+
+                <span class="brand-symbol">
+                    P
+                </span>
+
+                <span class="brand-name">
+                    Parallel
+                </span>
+
+            </a>
+
+
+            <div class="setup-progress">
+
+                <span class="progress-label">
+                    STEP 1 OF 1
+                </span>
+
+                <div class="progress-track">
+
+                    <span class="progress-fill"></span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- MAIN CONTENT -->
+
+        <section class="profile-content">
+
+
+            <!-- INTRO -->
+
+            <div class="profile-intro">
+
+                <p class="profile-eyebrow">
+                    MAKE IT YOURS
+                </p>
+
+                <h1>
+                    First, let's make
+                    <span>you feel like you.</span>
+                </h1>
+
+                <p>
+                    This is how you'll appear inside your
+                    Parallel space.
+                </p>
+
+            </div>
+
+
+
+            <!-- PROFILE CARD -->
+
+            <form
+                id="profileSetupForm"
+                class="profile-card"
+                novalidate
+            >
+
+
+                <!-- AVATAR -->
+
+                <div class="avatar-section">
+
+                    <p class="section-label">
+                        CHOOSE YOUR AVATAR
+                    </p>
+
+
+                    <div class="avatar-preview">
+
+                        <span id="avatarPreview">
+                            ✦
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="avatar-options"
+                        id="avatarOptions"
+                    >
+
+                        <button
+                            type="button"
+                            class="avatar-option active"
+                            data-avatar="✦"
+                            aria-label="Star avatar"
+                        >
+                            ✦
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="avatar-option"
+                            data-avatar="☀"
+                            aria-label="Sun avatar"
+                        >
+                            ☀
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="avatar-option"
+                            data-avatar="☁"
+                            aria-label="Cloud avatar"
+                        >
+                            ☁
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="avatar-option"
+                            data-avatar="☾"
+                            aria-label="Moon avatar"
+                        >
+                            ☾
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="avatar-option"
+                            data-avatar="✿"
+                            aria-label="Flower avatar"
+                        >
+                            ✿
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="avatar-option"
+                            data-avatar="♥"
+                            aria-label="Heart avatar"
+                        >
+                            ♥
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DISPLAY NAME -->
+
+                <div class="profile-field">
+
+                    <label for="displayName">
+                        Display name
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="displayName"
+                        name="displayName"
+                        placeholder="What should your partner call you?"
+                        maxlength="30"
+                        autocomplete="name"
+                        required
+                    >
+
+
+                    <small
+                        class="field-error"
+                        id="displayNameError"
+                    ></small>
+
+                </div>
+
+
+
+                <!-- BIO -->
+
+                <div class="profile-field">
+
+                    <div class="field-label-row">
+
+                        <label for="bio">
+                            A little about you
+                        </label>
+
+                        <span
+                            id="bioCount"
+                            class="character-count"
+                        >
+                            0 / 120
+                        </span>
+
+                    </div>
+
+
+                    <textarea
+                        id="bio"
+                        name="bio"
+                        rows="4"
+                        maxlength="120"
+                        placeholder="A tiny introduction, a favourite quote, or just whatever feels like you..."
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- AVATAR VALUE -->
+
+                <input
+                    type="hidden"
+                    id="selectedAvatar"
+                    name="avatar"
+                    value="✦"
+                >
+
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="profile-submit"
+                    id="profileSubmitButton"
+                >
+
+                    <span class="button-text">
+                        Continue to Parallel
+                    </span>
+
+                    <span class="button-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+            </form>
+
+
+        </section>
+
+
+        <!-- DECORATION -->
+
+        <div
+            class="profile-decoration decoration-one"
+            aria-hidden="true"
+        >
+            ✦
+        </div>
+
+        <div
+            class="profile-decoration decoration-two"
+            aria-hidden="true"
+        >
+            ☼
+        </div>
+
+        <div
+            class="profile-decoration decoration-three"
+            aria-hidden="true"
+        >
+            ○
+        </div>
+
+
+    </main>
+
+
+    <script src="js/config.js"></script>
+    <script src="js/profile.js"></script>
+
+
+</body>
+
+</html>
